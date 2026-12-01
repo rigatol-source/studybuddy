@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+publish/
+database/
+.git/
+.gitignore
+docs/
+*.md
+app.zip
+netlify.toml

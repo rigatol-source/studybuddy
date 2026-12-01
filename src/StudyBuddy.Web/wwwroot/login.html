@@ -51,8 +51,8 @@
                 document.getElementById("msg").innerText = "Compila tutti i campi!";
                 return;
             }
-            if (pw.length < 4) {
-                document.getElementById("msg").innerText = "Password troppo corta";
+            if (pw.length < 8) {
+                document.getElementById("msg").innerText = "Password troppo corta (minimo 8 caratteri)";
                 return;
             }
             fetch("/api/register", {

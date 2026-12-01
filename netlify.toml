@@ -1,0 +1,22 @@
+# Netlify ospita solo il frontend statico (wwwroot).
+# Il backend .NET non puo' girare su Netlify: le chiamate /api/* vengono
+# inoltrate al server .NET (Azure App Service / Render / VPS).
+#
+# >>> SOSTITUISCI l'indirizzo qui sotto con quello del tuo backend .NET <<<
+# esempio: https://studybuddy-web.azurewebsites.net
+
+[build]
+  publish = "src/StudyBuddy.Web/wwwroot"
+  # nessun build step: i file sono gia' pronti
+
+[[redirects]]
+  from = "/api/*"
+  to = "https://SOSTITUISCI-CON-IL-TUO-BACKEND/api/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "same-origin"

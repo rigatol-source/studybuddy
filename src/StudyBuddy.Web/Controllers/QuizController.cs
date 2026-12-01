@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using StudyBuddy.Web.Data;
 using StudyBuddy.Web.Dtos;
 using StudyBuddy.Web.Services;
+using StudyBuddy.Web.Utils;
 
 namespace StudyBuddy.Web.Controllers;
 
@@ -13,10 +14,14 @@ namespace StudyBuddy.Web.Controllers;
 public class QuizController : ControllerBase
 {
     private readonly IQuizService _quizService;
+    private readonly DbHelper _dbHelper;
+    private readonly IConfiguration _configuration;
 
-    public QuizController(IQuizService quizService)
+    public QuizController(IQuizService quizService, DbHelper dbHelper, IConfiguration configuration)
     {
         _quizService = quizService;
+        _dbHelper = dbHelper;
+        _configuration = configuration;
     }
 
     /// <summary>
@@ -31,11 +36,14 @@ public class QuizController : ControllerBase
 
     /// <summary>
     /// GET api/quiz/{deckId}/all - returns the raw questions including the answers.
-    /// Useful for debugging.
+    /// Serve solo per il debug: richiede la chiave amministratore, altrimenti
+    /// chiunque potrebbe leggere le risposte corrette.
     /// </summary>
     [HttpGet("{deckId}/all")]
     public IActionResult GetAll(int deckId)
     {
+        if (!AdminAuth.Valido(Request, _configuration)) return Unauthorized();
+
         var db = HttpContext.RequestServices.GetRequiredService<StudyDbContext>();
         return Ok(db.Questions.Where(q => q.DeckId == deckId).ToList());
     }
@@ -48,9 +56,9 @@ public class QuizController : ControllerBase
     {
         var outcome = await _quizService.EvaluateAsync(submission);
 
-        // Persist the result for the statistics page.
-        var helper = new DbHelper();
-        helper.SaveResult(submission.UserId, submission.DeckId, outcome.Percentage, outcome.Correct, outcome.Total);
+        // Persist the result for the statistics page, through the same
+        // DbContext used by the rest of the app.
+        _dbHelper.SaveResult(submission.UserId, submission.DeckId, outcome.Percentage, outcome.Correct, outcome.Total);
 
         return Ok(outcome);
     }

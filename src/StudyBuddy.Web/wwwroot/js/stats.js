@@ -1,11 +1,11 @@
 // 📊 Stats page
-const API_URL = "http://localhost:5200";
-
 checkLogin();
 
 async function loadStats() {
     const user = getUser();
-    const res = await fetch(API_URL + "/api/stats?userId=" + user.id);
+    // URL relativo: prima era "http://localhost:5200" e la pagina si rompeva
+    // su qualunque porta diversa da quella locale.
+    const res = await fetch("/api/stats?userId=" + user.id);
     const stats = await res.json();
 
     document.getElementById("totale").innerText = stats.totale;

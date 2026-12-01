@@ -19,7 +19,9 @@ function show() {
     showingBack = false;
     var el = document.getElementById("card");
     el.className = "flashcard";
-    el.innerHTML = listaCarte[indice].front;
+    // textContent invece di innerHTML: il testo della carta non deve
+    // essere interpretato come HTML (altrimenti e' XSS).
+    el.textContent = listaCarte[indice].front;
     document.getElementById("counter").innerText = "Carta " + (indice + 1) + " di " + listaCarte.length;
     document.getElementById("buttons").style.display = "none";
 }
@@ -28,10 +30,10 @@ function flip() {
     var el = document.getElementById("card");
     if (showingBack) {
         el.className = "flashcard";
-        el.innerHTML = listaCarte[indice].front;
+        el.textContent = listaCarte[indice].front;
     } else {
         el.className = "flashcard back";
-        el.innerHTML = listaCarte[indice].back;
+        el.textContent = listaCarte[indice].back;
         document.getElementById("buttons").style.display = "block";
     }
     showingBack = !showingBack;

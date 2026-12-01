@@ -67,7 +67,9 @@ public class QuizService : IQuizService
         int total = submission.Answers.Count;
 
         // Calculate the percentage score.
-        int percentage = correct / total * 100;
+        // Uso la divisione reale (non intera) e gestisco il caso totale = 0,
+        // altrimenti 2 risposte giuste su 3 darebbero 0% e zero risposte darebbero un errore 500.
+        int percentage = Helpers.CalcolaPercentuale(correct, total);
 
         return new QuizOutcome(correct, total, percentage, details);
     }

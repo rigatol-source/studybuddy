@@ -2,3 +2,9 @@ bin/
 obj/
 .vs/
 database/
+publish/
+*.zip
+.neon
+node_modules/
+.env
+.env.local

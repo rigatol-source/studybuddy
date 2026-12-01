@@ -5,5 +5,6 @@ public class User
     public int Id { get; set; }
     public string Username { get; set; } = "";
     public string Password { get; set; } = "";
-    public DateTime CreatedAt { get; set; } = DateTime.Now;
+    // UTC: PostgreSQL (Neon) accetta solo date UTC nelle colonne timestamp with time zone
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
